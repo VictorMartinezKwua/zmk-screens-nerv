@@ -16,7 +16,7 @@ The spears rotate through a 32-frame, one-bit animation. The NERV waves react to
 
 ## Complete Eyelash Corne configuration
 
-For the full Eyelash Corne setup, including the keymap, firmware settings, OLED integration, and NERV display assets, see [Victor’s complete ZMK configuration](https://github.com/VictorMartinezKwua/zmk-corne-vims/tree/eyelash-volume-niceview). This repository also contains a smaller standalone example focused on the display integration.
+For the full Eyelash Corne setup, including the keymap, firmware settings, OLED integration, and NERV display assets, see [my own complete ZMK configuration](https://github.com/VictorMartinezKwua/zmk-corne-vims/tree/eyelash-volume-niceview). This repository also contains a smaller standalone example focused on the display integration.
 
 ## Install with the Eyelash Corne example
 
