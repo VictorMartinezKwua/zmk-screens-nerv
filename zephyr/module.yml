@@ -1,0 +1,4 @@
+build:
+  cmake: display
+  settings:
+    board_root: .
