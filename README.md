@@ -14,6 +14,10 @@ The spears rotate through a 32-frame, one-bit animation. The NERV waves react to
 
 ![Animated Longinus spear preview](eyelash-corne-nerv-v4/demo-nerv-longinus.gif)
 
+## Complete Eyelash Corne configuration
+
+For the full Eyelash Corne setup, including the keymap, firmware settings, OLED integration, and NERV display assets, see [Victor’s complete ZMK configuration](https://github.com/VictorMartinezKwua/zmk-corne-vims/tree/eyelash-volume-niceview). This repository also contains a smaller standalone example focused on the display integration.
+
 ## Install with the Eyelash Corne example
 
 Copy `display/` and `zephyr/` into the root of your ZMK config repository. The complete board-specific example, including an OLED devicetree overlay and firmware settings, is in [`eyelash-corne-nerv-v4/`](eyelash-corne-nerv-v4/).
