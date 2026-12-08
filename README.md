@@ -1,17 +1,27 @@
 # NERV dual OLED screens for ZMK
 
-Typing-reactive NERV waves and layer/status display for the central half, plus an animated Longinus spear display for the peripheral half. Built for two 128×32 SSD1306 monochrome I²C OLEDs on an Eyelash Corne with nice!nano v2.
+Typing-reactive NERV waves on the central half and two animated Longinus spears on the peripheral half. Designed for a split keyboard with two 128 × 32 SSD1306 monochrome I²C displays.
 
-## Use the complete Eyelash example
+![NERV v4 dual-screen concept](eyelash-corne-nerv-v4/maqueta-nerv.png)
 
-Copy `examples/eyelash-corne-nerv-v4/display` and `examples/eyelash-corne-nerv-v4/zephyr` into the root of your ZMK config repository. Merge `eyelash_oled.dtsi` into your board overlay and include it from the keyboard keymap. It configures the Eyelash Corne OLED wiring (SDA P0.17, SCL P0.20, address 0x3c). Add the settings from `eyelash_corne.conf`, especially `CONFIG_ZMK_DISPLAY_STATUS_SCREEN_CUSTOM=y`, `CONFIG_ZMK_SPLIT_RELAY_EVENT=y`, and `CONFIG_NICE_OLED_WIDGET_STATUS=n`. Preserve your existing keymap and west manifest, merging only what you need.
+## Screen previews
 
-Build one central and one peripheral firmware image for your own board, then flash each half with its matching image. Do not flash the example UF2s onto other keyboards.
+| Central screen | Peripheral screen |
+| --- | --- |
+| ![NERV waves and layer indicators](eyelash-corne-nerv-v4/izquierda-32x128.png) | ![Intertwined Longinus spears](eyelash-corne-nerv-v4/derecha-32x128.png) |
+
+The spears rotate through a 32-frame, one-bit animation. The NERV waves react to typing.
+
+![Animated Longinus spear preview](eyelash-corne-nerv-v4/demo-nerv-longinus.gif)
+
+## Install with the Eyelash Corne example
+
+Copy `display/` and `zephyr/` into the root of your ZMK config repository. The complete board-specific example, including an OLED devicetree overlay and firmware settings, is in [`eyelash-corne-nerv-v4/`](eyelash-corne-nerv-v4/).
+
+That example configures the Eyelash Corne wiring (SDA P0.17, SCL P0.20, address 0x3c) and central/peripheral split roles. Merge the overlay and relevant settings into your existing board files. Keep your own keymap and west manifest, adding any required split relay dependency and Kconfig settings from the example. Build firmware for your own board and flash each half with its matching build. Do not flash firmware built for the example onto another keyboard.
 
 ## Adapt to another split keyboard
 
-The display source and both sprite sheets are in `display/`. The example overlay is hardware-specific. Set up an SSD1306 node in each half's devicetree and select it as `zephyr,display`. Set its dimensions to 128×32 and configure orientation/inversion to match your panel. Configure the correct I²C controller and pins for your MCU. The renderer currently expects the split central/peripheral roles and ZMK split relay support to pass the host connection indicator to the other half. Layer labels and profile dots are central-side status elements.
+The display source and both sprite sheets are in `display/`. Set up an SSD1306 node in each half's devicetree and select it as `zephyr,display`. Configure the I²C controller, pins, orientation, and inversion for your hardware. The status handoff currently expects ZMK split central/peripheral roles and split relay support. Layer labels and Bluetooth profile indicators are drawn on the central screen.
 
-The NERV and Longinus previews are in `examples/eyelash-corne-nerv-v4/`. Edit the sprite sheets and regenerate frame arrays with `python3 scripts/generate_nerv_frames.py` (Pillow required).
-
-See the complete [Eyelash configuration example](examples/eyelash-corne-nerv-v4/).
+Edit the sprite sheets in `display/assets/` and regenerate their frame arrays with `python3 scripts/generate_nerv_frames.py` (requires Pillow).
